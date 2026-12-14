@@ -108,6 +108,28 @@
   /* Sections */
   section.block { padding: 84px 0; }
   section.alt { background: var(--cream); }
+  /* Offering overview video */
+  .video-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 48px; align-items: center; }
+  .video-grid .head { margin-bottom: 0; }
+  .video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: var(--green); box-shadow: var(--shadow); border: 1px solid rgba(12, 35, 24, .12); }
+  .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .text-link { display: inline-block; margin-top: 20px; font-weight: 700; color: var(--accent-ink); text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  .video-cover { display: block; text-decoration: none; }
+  .video-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .video-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12, 35, 24, 0) 55%, rgba(12, 35, 24, .75) 100%); }
+  .video-cover .play { position: absolute; z-index: 1; left: 20px; bottom: 18px; width: 58px; height: 58px; border-radius: 50%; background: var(--accent-ink); display: grid; place-items: center; box-shadow: 0 10px 30px rgba(6, 18, 12, .45); transition: transform .2s ease, background .2s ease; }
+  .video-cover .play svg { width: 26px; height: 26px; fill: #fff; margin-left: 4px; }
+  .video-cover .video-label { position: absolute; z-index: 1; left: 92px; bottom: 35px; color: #fff; font-weight: 700; font-size: .95rem; }
+  .video-cover:hover img { transform: scale(1.03); }
+  .video-cover:hover .play, .video-cover:focus-visible .play { transform: scale(1.08); background: var(--accent-ink-2); }
+  .video-cover:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .video-note { font-size: .8rem; color: var(--muted); margin: 14px 0 0; }
+  @media (max-width: 900px) { .video-grid { grid-template-columns: 1fr; gap: 28px; } }
+  @media (max-width: 600px) {
+    .video-cover .video-label { display: none; }
+    .video-cover .play { left: auto; right: 12px; bottom: 12px; width: 46px; height: 46px; }
+    .video-cover .play svg { width: 20px; height: 20px; }
+  }
   .head { max-width: 44em; margin-bottom: 36px; }
   .head h2 { font-size: clamp(1.75rem, 3.1vw, 2.3rem); }
   .head p { color: var(--muted); font-size: 1.05rem; }
@@ -261,6 +283,7 @@
       <svg viewBox="0 0 262 48" role="img" aria-hidden="true"><use href="#logo"/></svg>
     </a>
     <div class="nav">
+      <a class="nav-link" href="#overview">Watch the overview</a>
       <a class="nav-link" href="#math">How it works</a>
       <a class="nav-link" href="tel:7605940714">760-594-0714</a>
       <a class="pill" href="#form">Get the details</a>
@@ -281,7 +304,7 @@
           <div><b>~$193 million</b><span>third-party appraised value</span></div>
           <div><b>318 keys</b><span>Curio Collection by Hilton</span></div>
         </div>
-        <a class="hero-link" href="#math">See the illustration &darr;</a>
+        <a class="hero-link" href="#overview">&#9654; Watch the offering overview</a>
       </div>
 
       <div class="form-col" id="form">
@@ -309,6 +332,28 @@
             <p>Mark will be in touch shortly with the offering details. Prefer to talk now? Call <a class="tel" href="tel:7605940714">760-594-0714</a>.</p>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="overview">
+    <div class="wrap video-grid">
+      <div class="head">
+        <div class="eyebrow dark">Offering overview</div>
+        <h2>Hear how the strategy works</h2>
+        <p>A short walkthrough of the Driftwood Tax Advantaged Strategy 2026: the Scottsdale resort, how bonus depreciation creates the passive losses, and who the offering is designed for.</p>
+        <a class="text-link" href="#form">Request the offering details &rarr;</a>
+      </div>
+      <div>
+        <!-- The sponsor's Vimeo settings don't allow playing it on other sites yet, so the cover opens it on Vimeo.
+             Once 1031.essentials1031.net is an allowed embed domain, swap this link for:
+             <iframe src="https://player.vimeo.com/video/1254390986?h=e950eb1664&title=0&byline=0&portrait=0&dnt=1" ...> -->
+        <a class="video-frame video-cover" href="https://vimeo.com/1254390986/e950eb1664" target="_blank" rel="noopener" aria-label="Play the offering overview video (opens on Vimeo)">
+          <img src="https://i.vimeocdn.com/video/2236195447-8cea750f61aed312b3d00028960ec7a353589c86ebcd0b64619a1fa2673b55da-d_1280x720?region=us" alt="Driftwood Tax Advantaged Strategy 2026: offering overview" width="1280" height="720" loading="lazy">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <span class="video-label">Watch the offering overview</span>
+        </a>
+        <p class="video-note">For accredited investors only. The video is a summary and opens on Vimeo; offers are made only by the Confidential Information Memorandum.</p>
       </div>
     </div>
   </section>
@@ -423,9 +468,7 @@
       <div>
         <div class="logo"><svg viewBox="0 0 262 48" role="img" aria-label="Essentials 1031"><use href="#logo"/></svg></div>
         <div class="contact">
-          <div>14129 Laferty St</div>
-          <div>Frisco, TX 75034</div>
-          <div style="margin-top:10px"><a href="mailto:mark@metric-financial.com">mark@metric-financial.com</a></div>
+          <div><a href="mailto:mark@essentials1031.net">mark@essentials1031.net</a></div>
           <div><a href="tel:7605940714">760-594-0714</a></div>
         </div>
       </div>
@@ -469,7 +512,7 @@
 <script>
   // Leads go to the Essentials outreach app as an inbound webhook source ("Driftwood landing page").
   var ENDPOINT = "https://outreach.essentials1031.net/api/sources/tDOJwhhPo2TBVZH6sduS8eaQcFD4DOYj";
-  var FALLBACK = "This form isn't connected yet. Please call 760-594-0714 or email mark@metric-financial.com.";
+  var FALLBACK = "This form isn't connected yet. Please call 760-594-0714 or email mark@essentials1031.net.";
   var LOADED = Date.now();
 
   document.getElementById("year").textContent = new Date().getFullYear();
