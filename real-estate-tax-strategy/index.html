@@ -264,6 +264,30 @@
     .asset { grid-template-columns: 1fr; gap: 28px; }
     .terms dl > div { grid-template-columns: 1fr; gap: 2px; }
   }
+  /* Alignment pass, 30 Dec 2026 */
+  h1, h2, .private { text-wrap: balance; }
+  .top .nav-link, .pill { white-space: nowrap; }
+  .eyebrow { display: flex; align-items: flex-start; }
+  .eyebrow::before { flex: none; margin-top: calc(.825em - 1px); line-height: inherit; }
+  .badge { margin-left: 0; }
+  #form { scroll-margin-top: 88px; }
+  .req-note .req { margin-left: 0; }
+  .check h3 { margin-top: 7px; }
+  .video-cover .play { left: auto; right: 24px; bottom: 32px; }
+  .video-cover .video-label { left: auto; right: 96px; bottom: 49px; line-height: 24px; }
+  .who { padding-bottom: 0 !important; }
+  .who .head { max-width: none; margin-bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; align-items: end; }
+  .who .head .eyebrow { grid-column: 1 / -1; }
+  .who .head h2, .who .head p { margin-bottom: 0; }
+  .who + .final { padding-top: 56px; }
+  @media (min-width: 921px) { .hero .wrap { align-items: center; } }
+  @media (max-width: 920px) {
+    .who .head { grid-template-columns: 1fr; gap: 12px; }
+    .who + .final { padding-top: 40px; }
+  }
+  @media (max-width: 880px) { .top .nav-link { display: none; } .top .nav-link[href^="tel:"] { display: inline; } }
+  @media (max-width: 600px) { .video-cover .play { right: 12px; bottom: 12px; } }
+  @media (max-width: 600px) { .top .nav-link[href^="tel:"] { display: none; } }
 </style>
 </head>
 <body>
@@ -441,7 +465,7 @@
     </div>
   </section>
 
-  <section class="block">
+  <section class="block who">
     <div class="wrap">
       <div class="head">
         <div class="eyebrow dark">Who it is for</div>
