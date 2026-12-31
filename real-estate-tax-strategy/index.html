@@ -280,6 +280,8 @@
   .who .head .eyebrow { grid-column: 1 / -1; }
   .who .head h2, .who .head p { margin-bottom: 0; }
   .who + .final { padding-top: 56px; }
+  .head, .disclaim.wide { max-width: none; }
+  .video-grid .head { max-width: 44em; }
   @media (min-width: 921px) { .hero .wrap { align-items: center; } }
   @media (max-width: 920px) {
     .who .head { grid-template-columns: 1fr; gap: 12px; }
@@ -337,11 +339,11 @@
           <form id="lead-form" novalidate>
             <h2>Request the offering details</h2>
             <p class="sub">Mark Creason will send the offering details and walk you through the potential tax benefits personally.</p>
-            <p class="req-note"><span class="req" aria-hidden="true">*</span> Required. Phone is optional.</p>
+            <p class="req-note"><span class="req" aria-hidden="true">*</span> Required</p>
             <div class="error" id="form-error" role="alert"></div>
             <div class="field"><label for="name">Full name <span class="req" aria-hidden="true">*</span></label><input id="name" aria-required="true" name="name" type="text" autocomplete="name" required minlength="3" maxlength="80"><p class="msg" id="name-msg"></p></div>
             <div class="field"><label for="email">Email address <span class="req" aria-hidden="true">*</span></label><input id="email" aria-required="true" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120"><p class="msg" id="email-msg"></p></div>
-            <div class="field"><label for="phone">Phone number (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(555) 555-5555"><p class="msg" id="phone-msg"></p></div>
+            <div class="field"><label for="phone">Phone number <span class="req" aria-hidden="true">*</span></label><input id="phone" aria-required="true" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="(555) 555-5555"><p class="msg" id="phone-msg"></p></div>
             <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
             <label class="consent">
               <input type="checkbox" name="consent" id="consent" required aria-required="true">
@@ -479,7 +481,7 @@
     <div class="wrap">
       <div class="box">
         <h2>Interested in learning how this works?</h2>
-        <p>Share your name and email, and Mark will personally send the offering details. A 10-minute call this week is also an option.</p>
+        <p>Share your name, email and phone number, and Mark will personally send the offering details. A 10-minute call this week is also an option.</p>
         <a class="btn" href="#form">Request the offering details &rarr;</a>
       </div>
     </div>
@@ -633,9 +635,9 @@
   }
   function checkPhone() {
     var input = document.getElementById("phone");
-    if (!input.value.trim()) return setMsg("phone", "");
+    if (!input.value.trim()) return setMsg("phone", "Please enter your phone number.");
     var p = phoneOf(input.value);
-    if (!p) return setMsg("phone", "Please enter a valid phone number, like (555) 555-5555, or leave it blank.");
+    if (!p) return setMsg("phone", "Please enter a valid phone number, like (555) 555-5555.");
     input.value = p.show;
     return setMsg("phone", "");
   }
@@ -686,9 +688,9 @@
       source: "Driftwood landing page",
       source_page: location.href.split("#")[0]
     };
-    // Phone is optional: only send it when one was entered.
+    // Phone is required (31 Dec 2026); checkPhone has already refused an empty or invalid one.
     var phone = phoneOf(form.phone.value);
-    if (phone) data.phone = phone.e164;
+    data.phone = phone.e164;
     if (!/^https:/.test(ENDPOINT)) { showError(FALLBACK); return; }
     submit.disabled = true;
     submit.textContent = "Sending...";
@@ -696,7 +698,7 @@
       .then(function (r) { return r.json().catch(function () { return { ok: r.ok }; }); })
       .then(function (res) {
         if (res && res.ok) {
-          track("generate_lead", { phone_given: phone ? "yes" : "no" });
+          track("generate_lead", { phone_given: "yes" });
           form.style.display = "none";
           document.getElementById("thanks").style.display = "block";
         } else {
